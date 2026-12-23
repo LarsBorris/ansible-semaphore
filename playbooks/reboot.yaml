@@ -1,11 +1,24 @@
 ---
-- name: reboot machine
-  hosts: "{{ hosts }}"
-  ignore_unreachable: yes
+- name: Reboot machines
+  hosts:
+    - "{{ hosts }}"
+    - "!semaphore"
+  ignore_unreachable: true
   become: true
   vars:
     ansible_python_interpreter: /usr/bin/python3
   tasks:
-  - name: reboot machine
-    reboot:
-      reboot_timeout: 3600
+    - name: Reboot machine
+      ansible.builtin.reboot:
+        reboot_timeout: 3600
+
+- name: Reboot Semaphore server last
+  hosts:
+    - "{{ hosts }}"
+    - "&semaphore"
+  become: true
+  vars:
+    ansible_python_interpreter: /usr/bin/python3
+  tasks:
+    - name: Schedule reboot in 1 minute
+      ansible.builtin.command: shutdown -r +1 "Reboot via Semaphore"
