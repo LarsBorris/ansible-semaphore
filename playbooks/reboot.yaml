@@ -20,5 +20,5 @@
   vars:
     ansible_python_interpreter: /usr/bin/python3
   tasks:
-    - name: Schedule reboot in 1 minute
-      ansible.builtin.command: shutdown -r +1 "Reboot via Semaphore"
+    - name: Schedule reboot in 3 minute
+      ansible.builtin.command: shutdown -r +3 "Reboot via Semaphore"
